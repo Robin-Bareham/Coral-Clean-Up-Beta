@@ -53,4 +53,18 @@ public class Oxygen : MonoBehaviour
         remaining_proportion = remaining_time / time_limit;
         time_slider.value = remaining_proportion;
     }
+
+    public void addOxygen(float ox_level)
+    {
+        if(remaining_time + ox_level > time_limit)
+        {
+            remaining_time = time_limit;
+        }
+        else
+        {
+            remaining_time += ox_level;
+        }
+        remaining_proportion = remaining_time / time_limit;
+        time_slider.value = remaining_proportion;
+    }
 }

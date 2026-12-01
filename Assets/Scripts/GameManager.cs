@@ -201,4 +201,9 @@ public class GameManager : MonoBehaviour
     {
         trash_instance_pos.Add(new_location);
     }
+
+    public void addOxygen(float value)
+    {
+        oxygen.addOxygen(value);
+    }
 }
