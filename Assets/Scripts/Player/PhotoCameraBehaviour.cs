@@ -18,6 +18,7 @@ public class PhotoCameraBehaviour : MonoBehaviour
     private InputAction takePhotoAction;
     private InputAction openCameraAction;
     private bool photoCameraActive = false;
+    public PhotoDetector photoDetector;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -68,6 +69,8 @@ public class PhotoCameraBehaviour : MonoBehaviour
         //Plays 'CameraShoot' Event 
         AudioManager.instance.PlayOneShot(FMODEvents.instance.CameraShoot, this.transform.position);
 
+        // detect what the camera is pointing at and log it
+         photoDetector.IdentifySubject();
 
         //Adds the time to the string, having to replace / spaces and : as they're not accepted in file names
         string date = System.DateTime.Now.ToString();
