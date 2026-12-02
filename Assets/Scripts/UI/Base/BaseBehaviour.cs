@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
+using System.IO;
+
 
 public class Base : MonoBehaviour
 {
@@ -80,6 +83,7 @@ public class Base : MonoBehaviour
         //If a photo has been taken
         if (manager.getPhotoCount() > 0)
         {
+            log_UI.GetComponent<RawImage>().texture = loadNewTexture("Assets/Screenshots/FISH_2026-12-02_16-40-28.png");
             log_UI.SetActive(true); //Page is shown
         }
         else
@@ -170,5 +174,24 @@ public class Base : MonoBehaviour
         {
             buttons_ui.transform.Find(name).gameObject.GetComponent<Button>().Select();
         }
+    }
+
+    public Texture2D loadNewTexture(string path)
+    {
+        Texture2D newTex;
+        byte[] FileData;
+        //If a file exists
+        if (File.Exists(path))
+        {
+            //Load image into a new texture.
+            FileData = File.ReadAllBytes(path);
+            newTex = new Texture2D(2,2);
+            if (newTex.LoadImage(FileData)) 
+            {
+                return newTex;
+
+            }
+        }
+        return null;
     }
 }

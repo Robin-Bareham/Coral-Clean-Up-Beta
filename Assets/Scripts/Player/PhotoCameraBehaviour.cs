@@ -7,6 +7,7 @@ using System;
 using System.IO;
 using TMPro;
 using FMODUnity;
+using UnityEditor;
 
 
 
@@ -81,8 +82,8 @@ public class PhotoCameraBehaviour : MonoBehaviour
             {
                 TakeAPhoto();
             }
-            //Opens Camera
-            if (openCameraAction.WasPressedThisFrame() && manager.getCanMove())
+            //Opens Camera (only when it's being held) + the player's in a position to be able to take a photo.
+            if ((openCameraAction.WasPressedThisFrame() || openCameraAction.WasReleasedThisFrame()) && manager.getCanMove())
             {
                 photoCameraActive = !photoCameraActive;
                 //If the camera is active, the text will appear
@@ -130,6 +131,12 @@ public class PhotoCameraBehaviour : MonoBehaviour
         newPhoto.SetPixels(photo.GetPixels());
         newPhoto.Apply();
 
+        //Saves the photo as a PNG to the filename (Path)
+        byte[] bytes = newPhoto.EncodeToPNG();
+        string path = screenshotName("FISH");
+        System.IO.File.WriteAllBytes(path, bytes);
+        //Debug.Log(path + " Photo taken");
+
         Destroy(photo);
 
         //Displaying as a sprite
@@ -161,4 +168,11 @@ public class PhotoCameraBehaviour : MonoBehaviour
         }
     }
 
+    private static string screenshotName(string fish_name)
+    {
+        //This would be where we need to get what the fish name is. 
+        string newPath = Application.dataPath + "/Screenshots/" + fish_name + "_" + System.DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".png";
+        //Debug.Log(newPath);
+        return newPath;
+    }
 }

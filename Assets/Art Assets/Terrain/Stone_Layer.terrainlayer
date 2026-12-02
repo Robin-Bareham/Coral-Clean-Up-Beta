@@ -19,5 +19,5 @@ TerrainLayer:
   m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
   m_DiffuseRemapMax: {x: 0.5597484, y: 0.32916018, z: 0.44247395, w: 1}
   m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0}
-  m_MaskMapRemapMax: {x: 1, y: 0.57894737, z: 1, w: 0.6366724}
+  m_MaskMapRemapMax: {x: 1, y: 0.57894737, z: 1, w: 0.24723348}
   m_SmoothnessSource: 1
