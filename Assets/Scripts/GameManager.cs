@@ -206,4 +206,10 @@ public class GameManager : MonoBehaviour
     {
         oxygen.addOxygen(value);
     }
+
+    public void setOxygen(float value)
+    {
+        oxygen.setOxygen(value);
+        Debug.Log("Setting oxygen");
+    }
 }

@@ -4,6 +4,7 @@ using System.Linq;
 //using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.LightingExplorerTableColumn;
 //using static UnityEditor.LightingExplorerTableColumn;
 
 public class DebugController : MonoBehaviour
@@ -20,6 +21,7 @@ public class DebugController : MonoBehaviour
     public static DebugCommand help;
     public static DebugCommand quit;
     public static DebugCommand<string> error;
+    public static DebugCommand<float> setOxygen;
 
     public List<object> commandList;
 
@@ -61,6 +63,12 @@ public class DebugController : MonoBehaviour
             manager.error(x);
         });
 
+        setOxygen = new DebugCommand<float>("set_oxygen", "Sets oxygen to input value", "/set_oxygen <oxygen value> [0-300]", (y) =>
+            {
+                manager.setOxygen(y);
+                Debug.Log("setting oxygen");
+            });
+
         commandList = new List<object>
         {
             //List of command names
@@ -68,6 +76,7 @@ public class DebugController : MonoBehaviour
             error,
             help,
             quit,
+            setOxygen
         };
     }
 
@@ -137,6 +146,11 @@ public class DebugController : MonoBehaviour
                     }
                     (commandList[i] as DebugCommand<string>).Invoke(full_text);
                 }
+                else if (commandList[i] as DebugCommand<float> != null)
+                {
+                    (commandList[i] as DebugCommand<float>).Invoke(float.Parse(properties[1]));
+                }
+
 
                 /* Template for other data types || create new uncommented 'else' whenever a new data type will be used as debug option
                 else if (commandList[i] as DebugCommand<DATA_TYPE> != null)
