@@ -8,6 +8,7 @@ using System.IO;
 using TMPro;
 using FMODUnity;
 using UnityEditor;
+using Unity.VisualScripting;
 
 
 
@@ -16,24 +17,29 @@ using UnityEditor;
 
 public class PhotoCameraBehaviour : MonoBehaviour
 {
-    [SerializeField]
-    private InputActionAsset PlayerControls;
-
-    [SerializeField]
-    private GameObject camera_text;
-
-    [SerializeField] Image photo_showing_loc; 
     [SerializeField] GameManager manager;
+    [SerializeField] private InputActionAsset PlayerControls;
+    [SerializeField] private GameObject photocamera_ui;
+    [SerializeField] private RawImage photo_showing_loc;
+    [SerializeField] private PhotoDetector photoDetector;
+    
+
+
+    private GameObject camera_frame;
+    private GameObject photo_obj;
+    private TextMeshProUGUI fish_found_text;
+    private string found_txt = "You took a picture of ";
+    private TextMeshProUGUI action_text;
 
     private InputAction takePhotoAction;
     private InputAction openCameraAction;
     private bool photoCameraActive = false;
-    public PhotoDetector photoDetector;
+    
 
     private List<GameObject> UIObjects = new List<GameObject>(); //Which UI got hidden.
 
     private bool photoJustTaken = false;
-    public float photoShownFor = 5.0f; //5 seconds
+    public float photoShownFor = 2.0f; //2 seconds
     private float photoTimer;
 
 
@@ -46,8 +52,15 @@ public class PhotoCameraBehaviour : MonoBehaviour
         takePhotoAction = map.FindAction("TakePhoto");
         openCameraAction = map.FindAction("OpenCamera");
 
-        camera_text.gameObject.SetActive(false);
-        photo_showing_loc.gameObject.SetActive(false);
+        //Link gameobjects in photocamera UI
+        camera_frame = photocamera_ui.transform.Find("CameraFrame").gameObject;
+        photo_obj = photocamera_ui.transform.Find("Picture").gameObject;
+    
+        fish_found_text = photo_obj.transform.Find("ResultText").gameObject.GetComponent<TextMeshProUGUI>();
+        action_text = photo_obj.transform.Find("ActionText").gameObject.GetComponent<TextMeshProUGUI>();
+
+        photo_obj.SetActive(false);
+        camera_frame.SetActive(false);
     }
 
     private void OnEnable()
@@ -68,10 +81,14 @@ public class PhotoCameraBehaviour : MonoBehaviour
         if (photoJustTaken)
         {
             photoTimer -= Time.deltaTime;
+            if(photoTimer <= (photoShownFor - 0.1f))
+            {
+                photo_obj.SetActive(true);
+            }
             if (photoTimer <= 0.0f) //Once that time's elapsed, show everything again and let the player move
             {
-                photo_showing_loc.gameObject.SetActive(false);
                 photoJustTaken = false;
+                photo_obj.SetActive(false);
                 showAllUI();
                 manager.setCanMove(true);
             }
@@ -88,7 +105,7 @@ public class PhotoCameraBehaviour : MonoBehaviour
             {
                 photoCameraActive = !photoCameraActive;
                 //If the camera is active, the text will appear
-                camera_text.gameObject.SetActive(photoCameraActive);
+                camera_frame.SetActive(photoCameraActive);
             }
         }
     }
@@ -98,33 +115,27 @@ public class PhotoCameraBehaviour : MonoBehaviour
         //Hides UI
         disableAllUI();
 
+        // detect what the camera is pointing at and log it
+        string fishTaken = photoDetector.IdentifySubject();
+
         //Takes and displays the photo
-        StartCoroutine(TakePhotoAndShow()); 
+        StartCoroutine(TakePhotoAndShow(fishTaken)); 
     
         //Plays 'CameraShoot' Event 
         AudioManager.instance.PlayOneShot(FMODEvents.instance.CameraShoot, this.transform.position);
 
-        // detect what the camera is pointing at and log it
-         photoDetector.IdentifySubject();
+        
 
-        ////Adds the time to the string, having to replace / spaces and : as they're not accepted in file names
-        //string date = System.DateTime.Now.ToString();
-        //date = date.Replace("/", "-");
-        //date = date.Replace(" ", "_");
-        //date = date.Replace(":", "-");
-        ////Takes the screenshot of the sceen.
-        //ScreenCapture.CaptureScreenshot(Application.dataPath + "/Screenshots/trials_" + date + ".png");
-        //UnityEditor.AssetDatabase.Refresh();
         //Sets it to false to avoid multiple pictures at once + camera has been 'put down'
-        manager.setCanMove(false);
+        manager.setCanMove(false); //Stops player from moving
         photoCameraActive = false;
         photoJustTaken = true;
-        photoTimer = photoShownFor;
+        photoTimer = photoShownFor; //Start timer before photo disappears.
         manager.setPhotoCount(1);
     }
 
 
-    private IEnumerator TakePhotoAndShow()
+    private IEnumerator TakePhotoAndShow(string fishName)
     {
         yield return new WaitForEndOfFrame(); //Waits for all the rendering to be done before taking a photo.
 
@@ -134,25 +145,36 @@ public class PhotoCameraBehaviour : MonoBehaviour
         newPhoto.SetPixels(photo.GetPixels());
         newPhoto.Apply();
 
-        //Saves the photo as a PNG to the filename (Path)
-        byte[] bytes = newPhoto.EncodeToPNG();
-        string path = screenshotName("FISH");
-        System.IO.File.WriteAllBytes(path, bytes);
-        //Debug.Log(path + " Photo taken");
+        //If the photo actually had something in it, Save it.
+        if (fishName != null)
+        {
+            //Saves the photo as a PNG to the filename (Path)
+            byte[] bytes = newPhoto.EncodeToPNG();
+            string path = screenshotName(fishName); //Gives it the name of the photographed target.
+            System.IO.File.WriteAllBytes(path, bytes);
+            fish_found_text.text = found_txt + fishName;
+            action_text.text = "DOESN'T WORK YETR\nPRESS WEST TO SAVE PHOTO\nPRESS EAST TO TRASH PHOTO.";
+        }
+        else
+        {
+            fish_found_text.text = found_txt + "Nothing!";
+            action_text.text = "PRESS BUTTON TO EXIT";
 
+        }
+        photo_showing_loc.texture = newPhoto;
         Destroy(photo);
 
         //Displaying as a sprite
-        Sprite photoSprite = Sprite.Create(newPhoto, new Rect(0,0, newPhoto.width, newPhoto.height), new Vector2(0.5f,0.5f));
-        photo_showing_loc.gameObject.SetActive(true);
-        photo_showing_loc.enabled = true;
-        photo_showing_loc.sprite = photoSprite;
+        
+        //Sprite photoSprite = Sprite.Create(newPhoto, new Rect(0,0, newPhoto.width, newPhoto.height), new Vector2(0.5f,0.5f));
+        //photo_showing_loc.sprite = photoSprite;
+        
     }
 
     private void disableAllUI()
     {
         UIObjects.Clear();
-        camera_text.gameObject.SetActive(false);
+        camera_frame.gameObject.SetActive(false);
 
         GameObject[] objects = GameObject.FindGameObjectsWithTag("UI");
         foreach (GameObject obj in objects)
@@ -173,6 +195,8 @@ public class PhotoCameraBehaviour : MonoBehaviour
 
     private static string screenshotName(string fish_name)
     {
+        //If the name (The part after Screenshots/) is the same as one that exists it'll overwrite it.
+
         //This would be where we need to get what the fish name is. 
         string newPath = Application.dataPath + "/Screenshots/" + fish_name + "_" + System.DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".png";
         //Debug.Log(newPath);

@@ -12,14 +12,14 @@ public class PhotoDetector : MonoBehaviour
 
     public TMP_Text statusText;
 
-    public void IdentifySubject()
+    public string IdentifySubject()
     {
         Camera cam = Camera.main;
 
         if (cam == null)
         {
             SetMessage("No camera tagged 'MainCamera' found.");
-            return;
+            return null;
         }
 
         // invisible sphere around the camera's position with radius = maxPhotoRange.
@@ -98,10 +98,12 @@ public class PhotoDetector : MonoBehaviour
         if (bestSubject != null)
         {
             SetMessage("Photo taken of: " + bestSubject.subjectName);
+            return bestSubject.subjectName;
         }
         else
         {
             SetMessage("No photographable subject in camera view.");
+            return null;
         }
     }
 
