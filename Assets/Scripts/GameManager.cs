@@ -33,6 +33,9 @@ public class GameManager : MonoBehaviour
     public GameObject BaseUI; //I am struggling to get it to just .Find it so it's going here for now
     [SerializeField] GameObject oxygen_ui;
 
+    private string TEMP_log_img_path;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -167,7 +170,8 @@ public class GameManager : MonoBehaviour
         return just_exited_base;
     }
 
-    
+    public string getLogPath() { return TEMP_log_img_path; }
+    public void setLogPath(string path) { TEMP_log_img_path = path; }
 
     public bool getEnterBase() {   return entering_base;  }
 

@@ -116,6 +116,8 @@ public class PhotoCameraBehaviour : MonoBehaviour
                     photoJustTaken = false;
                     //Saves photo to system.
                     System.IO.File.WriteAllBytes(photoPathToBeSaved, photoByteToBeSaved);
+                    manager.setPhotoCount(1); // Increase photo count of fish (needs to be added)
+                    manager.setLogPath(photoPathToBeSaved); //Temp to just show the latest photo you've made.
                     Debug.Log("Photo Kepts");
                 }
                 if (!photoJustTaken)
@@ -193,7 +195,7 @@ public class PhotoCameraBehaviour : MonoBehaviour
         photoJustTaken = true;
         timerActive = true;
         photoTimer = photoShownFor; //Start timer before photo disappears.
-        manager.setPhotoCount(1);
+       
     }
 
 

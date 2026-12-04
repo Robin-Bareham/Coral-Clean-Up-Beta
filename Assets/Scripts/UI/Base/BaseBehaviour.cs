@@ -86,7 +86,7 @@ public class Base : MonoBehaviour
         //If a photo has been taken
         if (manager.getPhotoCount() > 0)
         {
-            log_UI.GetComponent<RawImage>().texture = loadNewTexture("Assets/Screenshots/FISH_2026-12-03_13-14-16.png");
+            log_UI.GetComponent<RawImage>().texture = loadNewTexture(manager.getLogPath());
             log_UI.SetActive(true); //Page is shown
         }
         else
