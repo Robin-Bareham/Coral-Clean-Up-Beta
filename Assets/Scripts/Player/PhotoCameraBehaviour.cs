@@ -33,15 +33,22 @@ public class PhotoCameraBehaviour : MonoBehaviour
 
     private InputAction takePhotoAction;
     private InputAction openCameraAction;
+    private InputAction discardPhotoAction;
+    private InputAction keepPhotoAction;
     private bool photoCameraActive = false;
-    
+
+    //Photo data
+    private byte[] photoByteToBeSaved;
+    private string photoPathToBeSaved;
+
 
     private List<GameObject> UIObjects = new List<GameObject>(); //Which UI got hidden.
 
     private bool photoJustTaken = false;
     public float photoShownFor = 2.0f; //2 seconds
     private float photoTimer;
-
+    private bool timerActive = false;
+    private string current_fish_photo = null;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -51,6 +58,9 @@ public class PhotoCameraBehaviour : MonoBehaviour
         //Links up action to input actions map
         takePhotoAction = map.FindAction("TakePhoto");
         openCameraAction = map.FindAction("OpenCamera");
+        //Just re-using inputs so I don't need to create new ones.
+        discardPhotoAction = map.FindAction("Rise"); 
+        keepPhotoAction = map.FindAction("Sink");
 
         //Link gameobjects in photocamera UI
         camera_frame = photocamera_ui.transform.Find("CameraFrame").gameObject;
@@ -67,12 +77,16 @@ public class PhotoCameraBehaviour : MonoBehaviour
     {
         takePhotoAction.Enable();
         openCameraAction.Enable();
+        discardPhotoAction.Enable();
+        keepPhotoAction.Enable();
     }
 
     private void OnDisable()
     {
         takePhotoAction.Disable();
         openCameraAction.Disable();
+        discardPhotoAction.Disable();
+        keepPhotoAction.Disable();
     }
     // Update is called once per frame
     void Update()
@@ -80,18 +94,56 @@ public class PhotoCameraBehaviour : MonoBehaviour
         //If the photo was just taken, show it for a bit then hide it
         if (photoJustTaken)
         {
-            photoTimer -= Time.deltaTime;
-            if(photoTimer <= (photoShownFor - 0.1f))
+            //To stop is continously going after the UI pops up again.
+            if (timerActive) { photoTimer -= Time.deltaTime; }
+            //If there was a fish in the photo.
+            if (current_fish_photo != null)
             {
-                photo_obj.SetActive(true);
+                //Give it a bit for the photo to be taken without the ui before the UI pops up again.
+                if (photoTimer <= (photoShownFor - 0.1f))
+                {
+                    photo_obj.SetActive(true);
+                    timerActive = false;
+                }
+                if (discardPhotoAction.WasPressedThisFrame())
+                {
+                    photoJustTaken = false;
+                    Debug.Log("PHOTO DISCARDED");
+                    //Discarded Audio
+                }
+                if (keepPhotoAction.WasPressedThisFrame())
+                {
+                    photoJustTaken = false;
+                    //Saves photo to system.
+                    System.IO.File.WriteAllBytes(photoPathToBeSaved, photoByteToBeSaved);
+                    Debug.Log("Photo Kepts");
+                }
+                if (!photoJustTaken)
+                {
+                    photo_obj.SetActive(false);
+                    showAllUI();
+                    manager.setCanMove(true);
+                }
             }
-            if (photoTimer <= 0.0f) //Once that time's elapsed, show everything again and let the player move
+            //If it was a photograph of nothing, just close it after a few seconds.
+            else
             {
-                photoJustTaken = false;
-                photo_obj.SetActive(false);
-                showAllUI();
-                manager.setCanMove(true);
+                //Give it a bit for the photo to be taken without the ui before the UI pops up again.
+                if (photoTimer <= (photoShownFor - 0.1f))
+                {
+                    photo_obj.SetActive(true);
+   
+                }
+                if (photoTimer <= 0.0f) //Once that time's elapsed, show everything again and let the player move
+                {
+                    photoJustTaken = false;
+                    timerActive = false;
+                    photo_obj.SetActive(false);
+                    showAllUI();
+                    manager.setCanMove(true);
+                }
             }
+            
         }
         else //If not, you can continue taking photos.
         {
@@ -106,6 +158,14 @@ public class PhotoCameraBehaviour : MonoBehaviour
                 photoCameraActive = !photoCameraActive;
                 //If the camera is active, the text will appear
                 camera_frame.SetActive(photoCameraActive);
+                if (photoCameraActive) 
+                {
+                    disableAllUI();
+                }
+                else
+                {
+                    showAllUI();
+                }
             }
         }
     }
@@ -113,13 +173,14 @@ public class PhotoCameraBehaviour : MonoBehaviour
     private void TakeAPhoto()
     {
         //Hides UI
-        disableAllUI();
+        camera_frame.gameObject.SetActive(false);
+        //disableAllUI();
 
         // detect what the camera is pointing at and log it
-        string fishTaken = photoDetector.IdentifySubject();
+        current_fish_photo = photoDetector.IdentifySubject();
 
         //Takes and displays the photo
-        StartCoroutine(TakePhotoAndShow(fishTaken)); 
+        StartCoroutine(TakePhotoAndShow(current_fish_photo)); 
     
         //Plays 'CameraShoot' Event 
         AudioManager.instance.PlayOneShot(FMODEvents.instance.CameraShoot, this.transform.position);
@@ -130,6 +191,7 @@ public class PhotoCameraBehaviour : MonoBehaviour
         manager.setCanMove(false); //Stops player from moving
         photoCameraActive = false;
         photoJustTaken = true;
+        timerActive = true;
         photoTimer = photoShownFor; //Start timer before photo disappears.
         manager.setPhotoCount(1);
     }
@@ -149,16 +211,16 @@ public class PhotoCameraBehaviour : MonoBehaviour
         if (fishName != null)
         {
             //Saves the photo as a PNG to the filename (Path)
-            byte[] bytes = newPhoto.EncodeToPNG();
-            string path = screenshotName(fishName); //Gives it the name of the photographed target.
-            System.IO.File.WriteAllBytes(path, bytes);
+            photoByteToBeSaved = newPhoto.EncodeToPNG();
+            photoPathToBeSaved = screenshotName(fishName); //Gives it the name of the photographed target.
+            
             fish_found_text.text = found_txt + fishName;
-            action_text.text = "DOESN'T WORK YETR\nPRESS WEST TO SAVE PHOTO\nPRESS EAST TO TRASH PHOTO.";
+            action_text.text = "PRESS EAST TO SAVE PHOTO\nPRESS SOUTH TO TRASH PHOTO.";
         }
         else
         {
             fish_found_text.text = found_txt + "Nothing!";
-            action_text.text = "PRESS BUTTON TO EXIT";
+            action_text.text = "Maybe take a \nphoto of a fish?";
 
         }
         photo_showing_loc.texture = newPhoto;
@@ -174,8 +236,6 @@ public class PhotoCameraBehaviour : MonoBehaviour
     private void disableAllUI()
     {
         UIObjects.Clear();
-        camera_frame.gameObject.SetActive(false);
-
         GameObject[] objects = GameObject.FindGameObjectsWithTag("UI");
         foreach (GameObject obj in objects)
         {

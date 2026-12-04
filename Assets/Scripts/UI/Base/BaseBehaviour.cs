@@ -80,6 +80,9 @@ public class Base : MonoBehaviour
         trash_emptied_txt.SetActive(false);
         previous_screen = "LogBTN";
 
+        //THIS WHOLE AREA IS WHERE WE'D NEED TO CALL THE LOG BOOK ACTIVATION,
+        //From there a seperate script could hold the log book calling and changing the pages.
+
         //If a photo has been taken
         if (manager.getPhotoCount() > 0)
         {
