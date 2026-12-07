@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - FishCollider
+  tags: []
+  tags:
+  - UI
   layers:
   - Default
   - TransparentFX
@@ -14,6 +17,8 @@ TagManager:
   - UI
   - FishCollider
   - 
+  - 
+  - Photographable
   - 
   - 
   - 

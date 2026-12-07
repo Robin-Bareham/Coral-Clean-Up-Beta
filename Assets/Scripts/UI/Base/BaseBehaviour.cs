@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
+using System.IO;
+
 
 public class Base : MonoBehaviour
 {
@@ -77,9 +80,13 @@ public class Base : MonoBehaviour
         trash_emptied_txt.SetActive(false);
         previous_screen = "LogBTN";
 
+        //THIS WHOLE AREA IS WHERE WE'D NEED TO CALL THE LOG BOOK ACTIVATION,
+        //From there a seperate script could hold the log book calling and changing the pages.
+
         //If a photo has been taken
         if (manager.getPhotoCount() > 0)
         {
+            log_UI.GetComponent<RawImage>().texture = loadNewTexture(manager.getLogPath());
             log_UI.SetActive(true); //Page is shown
         }
         else
@@ -170,5 +177,24 @@ public class Base : MonoBehaviour
         {
             buttons_ui.transform.Find(name).gameObject.GetComponent<Button>().Select();
         }
+    }
+
+    public Texture2D loadNewTexture(string path)
+    {
+        Texture2D newTex;
+        byte[] FileData;
+        //If a file exists
+        if (File.Exists(path))
+        {
+            //Load image into a new texture.
+            FileData = File.ReadAllBytes(path);
+            newTex = new Texture2D(2,2);
+            if (newTex.LoadImage(FileData)) 
+            {
+                return newTex;
+
+            }
+        }
+        return null;
     }
 }

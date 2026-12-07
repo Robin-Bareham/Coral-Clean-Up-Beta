@@ -40,6 +40,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Fish Variables")]
     public GameObject fishParent;
+    private string TEMP_log_img_path;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -175,7 +177,8 @@ public class GameManager : MonoBehaviour
         return just_exited_base;
     }
 
-    
+    public string getLogPath() { return TEMP_log_img_path; }
+    public void setLogPath(string path) { TEMP_log_img_path = path; }
 
     public bool getEnterBase() {   return entering_base;  }
 
@@ -259,5 +262,10 @@ public class GameManager : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+    }
+
+    public void addOxygen(float value)
+    {
+        oxygen.addOxygen(value);
     }
 }
