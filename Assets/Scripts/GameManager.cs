@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEditor;
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
@@ -32,6 +33,13 @@ public class GameManager : MonoBehaviour
 
     public GameObject BaseUI; //I am struggling to get it to just .Find it so it's going here for now
     [SerializeField] GameObject oxygen_ui;
+
+    //List of coral areas to handle spawning
+    [Header("Coral Areas")]
+    public List<GameObject> coralAreas = new List<GameObject>();
+
+    [Header("Fish Variables")]
+    public GameObject fishParent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -110,8 +118,8 @@ public class GameManager : MonoBehaviour
 
         //Replaces the coral and trash (for alpha it just respawns them)
         recreateObjects();
-        
 
+        coralAreaCheck();
 
     }
 
@@ -200,5 +208,56 @@ public class GameManager : MonoBehaviour
     public void add_to_trash_instance(Vector3 new_location)
     {
         trash_instance_pos.Add(new_location);
+    }
+
+    //Cycles through coralAreas and checks if each are clean. If enough is clean in the area, switches that areas spawner to on.
+    public void coralAreaCheck()
+    {
+        foreach (GameObject coralArea in coralAreas)
+        {
+            int cleanCount = 0;
+            int childCount = coralArea.transform.childCount;
+            foreach(Transform child in coralArea.transform)
+            {
+                if(child.GetComponent<CoralInteractable>().getCoralState() == CoralInteractable.coralState.alive)
+                {
+                    cleanCount++;
+                }
+            }
+
+            if(cleanCount >= (childCount / 4) * 3)
+            {
+                //turn spawn on
+                //Debug.Log("area ping");
+                var spawnList = coralArea.GetComponent<FishSpawner>().spawnList;
+
+                for (int i = 0; i < spawnList.Count; i++)
+                {
+                    SpawnItem spawnItem = spawnList[i];
+
+                    for (int j = 0; j < spawnItem.spawnCount; j++)
+                    {
+                        Debug.Log("Pre-instantiate");
+                        GameObject fish = Instantiate(spawnItem.fishAI.gameObject, coralArea.transform.position, Quaternion.identity);
+                        Debug.Log("Pre-parent");
+                        fish.transform.parent = fishParent.transform;
+                        Debug.Log("Post-parent");
+                        Rigidbody rb = fish.GetComponent<Rigidbody>();
+                        rb.isKinematic = false;
+                    }
+                }
+                
+            }
+
+        }
+    }
+
+    //Needs to run to prevent mass duplication of fish
+    public void FishCleanup()
+    {
+        foreach (Transform child in fishParent.transform)
+        {
+            Destroy(child.gameObject);
+        }
     }
 }
