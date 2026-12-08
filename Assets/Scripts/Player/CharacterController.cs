@@ -76,7 +76,7 @@ public class CharacterController : MonoBehaviour
             //Debug.Log("X = " + moveInput.x);
             //Debug.Log("Y = " + moveInput.y);
             //Debug.Log("Angular: x = " + rBody.angularVelocity.x + ", y = " + rBody.angularVelocity.y);
-            Debug.Log("Linear: x = " + rBody.linearVelocity.x + ", y = " + rBody.linearVelocity.y + ", z = " + rBody.linearVelocity.z);        
+            //Debug.Log("Linear: x = " + rBody.linearVelocity.x + ", y = " + rBody.linearVelocity.y + ", z = " + rBody.linearVelocity.z);        
 
             verticalInput = 0;
             if (riseAction.IsPressed())

@@ -110,9 +110,17 @@ public class GameManager : MonoBehaviour
 
         //Replaces the coral and trash (for alpha it just respawns them)
         recreateObjects();
-        
 
+        if (CoralManager.CoralMang != null)
+        {
+            CoralManager.CoralMang.NotifyNewDay();
+            Debug.Log("CoralManager found, coral will be notified of new day.");
+        }
+        else 
+        {
+            Debug.Log(" ERROR: CoralManager not found, coral will not be notified of new day.");
 
+        }
     }
 
     public void recreateObjects()

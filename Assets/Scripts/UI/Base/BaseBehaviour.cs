@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,8 @@ public class Base : MonoBehaviour
     private GameObject returnBaseBtn;
     private GameObject no_log_UI;
     private GameObject trash_emptied_txt;
+    private GameObject add_coral_sampleBtn;
+    private GameObject remove_coral_sampleBtn;
 
     private bool coral_tank_status = false; //False is empty, true is full (can only hold one coral)
     private int coral_placed_day = 0; //contains the day the coral was placed in the tank, to know when it should grow.
@@ -35,6 +38,8 @@ public class Base : MonoBehaviour
         buttons_ui = this.gameObject.transform.Find("Buttons").gameObject;
         returnBaseBtn = this.gameObject.transform.Find("BaseBtn").gameObject;
         trash_emptied_txt = this.gameObject.transform.Find("TrashGone").gameObject;
+        add_coral_sampleBtn = this.gameObject.transform.Find("AddCoralSampleBTN").gameObject;
+        remove_coral_sampleBtn = this.gameObject.transform.Find("RemoveCoralSampleBTN").gameObject;
         //activateBaseExplore();
         activateOutside();
     }
@@ -61,6 +66,8 @@ public class Base : MonoBehaviour
         buttons_ui.SetActive(false);
         returnBaseBtn.SetActive(true);
         trash_emptied_txt.SetActive(false);
+        add_coral_sampleBtn.SetActive(false);
+        remove_coral_sampleBtn.SetActive(false);
         previous_screen = "SleepBTN";
         //Call game manager to set world for the next day
         manager.nextDay();
@@ -75,6 +82,8 @@ public class Base : MonoBehaviour
         buttons_ui.SetActive(false);
         returnBaseBtn.SetActive(true);
         trash_emptied_txt.SetActive(false);
+        add_coral_sampleBtn.SetActive(false);
+        remove_coral_sampleBtn.SetActive(false);
         previous_screen = "LogBTN";
 
         //If a photo has been taken
@@ -99,19 +108,15 @@ public class Base : MonoBehaviour
         buttons_ui.SetActive(false);
         returnBaseBtn.SetActive(true);
         trash_emptied_txt.SetActive(false);
+        add_coral_sampleBtn.SetActive(true);
+        remove_coral_sampleBtn.SetActive(true);
         previous_screen = "CoralBTN";
 
         //If we collected coral and the tank is empty
-        if (manager.getCoralCount() > 0 && !coral_tank_status)
-        {
-            //Place the coral in the tank, get what day it's been planted
-            coral_UI.GetComponent<RawImage>().texture = tank_dead_texture;
-            coral_placed_day = manager.getDay();
-            coral_tank_status = true; //Tank labled as true to avoid multiple placing.
-            //Also would need removal of coral from the inventory, that could go here.
-        }
+
+        
         //If there's something in the tanks
-        else if (coral_tank_status)
+        if (coral_tank_status)
         {
             //If the coral has been in there for over a day, its grown and alive.
             if (manager.getDay() > coral_placed_day)
@@ -132,8 +137,44 @@ public class Base : MonoBehaviour
         {
             coral_UI.GetComponent<RawImage>().texture = tank_empty_texture;
         }
-        
     }
+
+    public void onPressAddCoralSample() //What happens when the player adds a coral sample to the tank.
+    {
+        if (!coral_tank_status && PlayerInventory.Inventory.GetCurrentSampleCount() > 0)
+        {
+            //Place the coral in the tank, get what day it's been planted
+            coral_UI.GetComponent<RawImage>().texture = tank_dead_texture;
+            coral_placed_day = manager.getDay();
+            coral_tank_status = true; //Tank labled as true to avoid multiple placing.
+            //Also would need removal of coral from the inventory, that could go here.
+        }
+
+
+
+        Debug.Log("Add Coral Sample Button Pressed");
+    }
+
+    public void onPressRemoveCoralSample() //What happens when the player removes a coral sample from the tank.
+    {
+        if (coral_tank_status == true && manager.getDay() > coral_placed_day)
+        {
+            //Remove the coral from the tank, and add it to the player's inventory.
+            coral_UI.GetComponent<RawImage>().texture = tank_empty_texture;
+            coral_tank_status = false;
+
+            PlayerInventory.Inventory.RejuvenateAll();
+            //Also would need to add the coral to the inventory, that could go here.
+        }
+
+        Debug.Log("Remove Coral Sample Button Pressed");
+    }
+
+
+
+
+
+
 
     public void activateOutside()
     {
@@ -156,6 +197,8 @@ public class Base : MonoBehaviour
         buttons_ui.SetActive(true);
         returnBaseBtn.SetActive(false);
         manager.setCanMove(false);
+        add_coral_sampleBtn.SetActive(false);
+        remove_coral_sampleBtn.SetActive(false);
     }
 
     public void changeSelectedBtn(string name) //Just to ensure the buttons for the Alpha base can be selected properly.

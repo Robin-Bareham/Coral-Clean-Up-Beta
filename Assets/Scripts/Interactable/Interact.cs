@@ -11,6 +11,11 @@ using UnityEngine.InputSystem;
 /// ALSO: This script could be modified to become a generic interaction script,
 /// might be a wise call later on to avoid too many scripts.
 ///
+
+
+//
+// If you are looking here post CoralInteractableV2.cs, then dont look at all this, this need a major rewrite, but it works for now.    somehow....
+//
 public class Interact : MonoBehaviour
 {
     [SerializeField] GameManager manager;
