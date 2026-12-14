@@ -324,8 +324,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -7.6, y: 8}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -10.54532, y: 14.5128}
+  m_SizeDelta: {x: 217.24072, y: 63.0257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &843325849194233712
 CanvasRenderer:
@@ -355,7 +355,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'No photo has been taken yet, so no log has been documented
+  m_text: 'You haven''t taken and saved a photo of a fish yet.
+
+    So no log has
+    been documented
 
 '
   m_isRightToLeft: 0
@@ -423,7 +426,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -40.504013, w: 0}
+  m_margin: {x: 0, y: 0, z: -61.62378, w: -27.398792}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -971,15 +974,15 @@ RectTransform:
   m_GameObject: {fileID: 2776794684005972427}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5.7792525, y: 3.789674, z: 3.789674}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 5, y: 3.278689, z: 3.278689}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6447556858209036813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6, y: -27}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0.0069466, y: -0.00092936}
+  m_SizeDelta: {x: 138.42, y: 118.75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2342271449742499459
 CanvasRenderer:
@@ -1051,8 +1054,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6, y: -27}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -2.17, y: 1.3967}
+  m_SizeDelta: {x: 121.059, y: 103.7555}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5414061588801261982
 CanvasRenderer:
