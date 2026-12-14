@@ -31,7 +31,7 @@ public class Oxygen : MonoBehaviour
         {
            setOxygen(remaining_time - Time.deltaTime);
 
-            if (remaining_time <= 0.1f)
+            if (remaining_time <= 0.1 * time_limit)
             {
                 Debug.Log(remaining_time);
 
@@ -54,6 +54,11 @@ public class Oxygen : MonoBehaviour
         remaining_time = ox_level;
         remaining_proportion = remaining_time / time_limit;
         time_slider.value = remaining_proportion;
+
+        if(remaining_time > 0.3 * time_limit)
+        {
+            warning_text.SetActive(false);
+        }
     }
 
     public void addOxygen(float ox_level)
