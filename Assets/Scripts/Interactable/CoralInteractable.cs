@@ -5,16 +5,16 @@ public class CoralInteractable : MonoBehaviour, InteractableInterface
     
     Material coralMaterial;
 
-
     [SerializeField]
-    coralState currentCoralState = coralState.unset;
-    enum coralState
+    private coralState currentCoralState = coralState.unset;
+    public enum coralState
     {
         dead,
         alive,
         unset
     }
 
+    public coralState getCoralState() { return currentCoralState; }
 
 
     void Awake()
