@@ -24,6 +24,7 @@ public class CharacterController : MonoBehaviour
 
     [SerializeField] GameManager manager;
 
+    
 
     private Rigidbody rBody;
 
@@ -36,7 +37,12 @@ public class CharacterController : MonoBehaviour
     private Vector2 moveInput;
     private int verticalInput;
 
+
+
     private bool can_enter_base = false;
+
+    [SerializeField] private GameObject baseDoorArea;
+    // This has to be the trigger box in front of the base. Otherwise the player will not be able to enter the base.
 
 
     private void Awake()
@@ -74,6 +80,8 @@ public class CharacterController : MonoBehaviour
 
     private void Update()
     {
+
+        Debug.Log(can_enter_base);
         if (manager.getCanMove())
         {
             // Read input every frame
@@ -253,12 +261,19 @@ public class CharacterController : MonoBehaviour
     //(not specific for now as that's the only trigger box we have, will need to have more checks if there are more triggers)
     private void OnTriggerEnter(Collider other)
     {
-        can_enter_base = true;
+        if (other .gameObject == baseDoorArea) 
+        {
+            can_enter_base = true;
+        }
+            
     }
 
     private void OnTriggerExit(Collider other)
     {
-        can_enter_base = false;
+        if (other.gameObject == baseDoorArea)
+        {
+            can_enter_base = false;
+        }
     }
 
 
