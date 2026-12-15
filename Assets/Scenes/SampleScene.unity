@@ -5747,8 +5747,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterController
   PlayerControls: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   cameraRotation: {fileID: 1752735337}
-  moveForce: 3
-  dampingForce: 1
+  moveForce: 7
+  dampingForce: 1.6
   manager: {fileID: 679351719}
 --- !u!114 &1679805054
 MonoBehaviour:
@@ -6154,8 +6154,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69fb59d2b2cd2bb489622ec5384d6f34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  sensX: 300
-  sensY: 300
+  sensX: 100
+  sensY: 100
   orientation: {fileID: 1593463341}
   playerControls: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   manager: {fileID: 679351719}

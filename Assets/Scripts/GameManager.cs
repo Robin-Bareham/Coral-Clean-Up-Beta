@@ -40,6 +40,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Fish Variables")]
     public GameObject fishParent;
+
+
     private string TEMP_log_img_path;
 
 
@@ -120,7 +122,7 @@ public class GameManager : MonoBehaviour
 
         //Replaces the coral and trash (for alpha it just respawns them)
         recreateObjects();
-
+        FishCleanup();
         coralAreaCheck();
 
     }
@@ -240,11 +242,11 @@ public class GameManager : MonoBehaviour
 
                     for (int j = 0; j < spawnItem.spawnCount; j++)
                     {
-                        Debug.Log("Pre-instantiate");
+                        //Debug.Log("Pre-instantiate");
                         GameObject fish = Instantiate(spawnItem.fishAI.gameObject, coralArea.transform.position, Quaternion.identity);
-                        Debug.Log("Pre-parent");
+                        //Debug.Log("Pre-parent");
                         fish.transform.parent = fishParent.transform;
-                        Debug.Log("Post-parent");
+                        //Debug.Log("Post-parent");
                         Rigidbody rb = fish.GetComponent<Rigidbody>();
                         rb.isKinematic = false;
                     }
