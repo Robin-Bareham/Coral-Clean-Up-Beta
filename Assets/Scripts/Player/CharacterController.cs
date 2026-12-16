@@ -81,7 +81,6 @@ public class CharacterController : MonoBehaviour
     private void Update()
     {
 
-        Debug.Log(can_enter_base);
         if (manager.getCanMove())
         {
             // Read input every frame
