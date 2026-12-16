@@ -32,7 +32,7 @@ public class CoralInteractableV2 : MonoBehaviour, InteractableInterface
 
     // here is have all the inputs on the editor side, so you put what you want for each different type of coral.
 
-    enum coralState
+    public enum coralState
     {
         dead,
         dead_sample_removed,
@@ -57,12 +57,12 @@ public class CoralInteractableV2 : MonoBehaviour, InteractableInterface
         if (CoralManager.CoralMang != null)
         {
             CoralManager.CoralMang.RegisterCoral(this);
-            Debug.Log("Coral registered with CoralManager. Current ID: " + coralID);
+            //Debug.Log("Coral registered with CoralManager. Current ID: " + coralID);
         }
         if (coralID == 0)
         {
             coralID = CoralManager.GetNextID();
-            Debug.Log("Coral ID was unset, assigned new ID: " + coralID);
+            //Debug.Log("Coral ID was unset, assigned new ID: " + coralID);
         }
         
         PlayerInventory inventory = Object.FindAnyObjectByType<PlayerInventory>();
@@ -149,7 +149,7 @@ public class CoralInteractableV2 : MonoBehaviour, InteractableInterface
             }
         }
 
-        Debug.Log("Coral ID: " + coralID + " is in state: " + currentCoralState);
+        //Debug.Log("Coral ID: " + coralID + " is in state: " + currentCoralState);
     }
 
     private void updateVisuals()
@@ -174,6 +174,11 @@ public class CoralInteractableV2 : MonoBehaviour, InteractableInterface
             bodyObject.GetComponent<Renderer>().material = aliveMaterial;
             fragmentObject.GetComponent<Renderer>().material = sampleAliveMaterial;
         }
+    }
+
+    public coralState getCoralState()
+    {
+        return currentCoralState;
     }
 }
 

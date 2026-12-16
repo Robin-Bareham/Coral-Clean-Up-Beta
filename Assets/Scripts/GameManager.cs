@@ -124,7 +124,7 @@ public class GameManager : MonoBehaviour
         if (CoralManager.CoralMang != null)
         {
             CoralManager.CoralMang.NotifyNewDay();
-            Debug.Log("CoralManager found, coral will be notified of new day.");
+            //Debug.Log("CoralManager found, coral will be notified of new day.");
         }
         else 
         {
@@ -224,22 +224,35 @@ public class GameManager : MonoBehaviour
     //Cycles through coralAreas and checks if each are clean. If enough is clean in the area, switches that areas spawner to on.
     public void coralAreaCheck()
     {
+        //Debug.Log("area check ping");
         foreach (GameObject coralArea in coralAreas)
         {
+            Debug.Log("area: " + coralArea.name);
             int cleanCount = 0;
             int childCount = coralArea.transform.childCount;
             foreach(Transform child in coralArea.transform)
             {
-                if(child.GetComponent<CoralInteractable>().getCoralState() == CoralInteractable.coralState.alive)
+                if(child.GetComponent<CoralInteractable>()  != null)
                 {
-                    cleanCount++;
+                    if (child.GetComponent<CoralInteractable>().getCoralState() == CoralInteractable.coralState.alive)
+                    {
+                        cleanCount++;
+                    }
                 }
+                else if(child.GetComponent<CoralInteractableV2>() != null)
+                {
+                    if (child.GetComponent<CoralInteractableV2>().getCoralState() == CoralInteractableV2.coralState.alive)
+                    {
+                        cleanCount++;
+                    }
+                }
+                
             }
 
             if(cleanCount >= (childCount / 4) * 3)
             {
                 //turn spawn on
-                //Debug.Log("area ping");
+                Debug.Log("area " + coralArea.name +" ping");
                 var spawnList = coralArea.GetComponent<FishSpawner>().spawnList;
 
                 for (int i = 0; i < spawnList.Count; i++)

@@ -32,6 +32,6 @@ public class CoralManager : MonoBehaviour
             coral.OnNextDay();
         }
 
-        Debug.Log("CoralManager notified all registered corals of a new day.");
+        //Debug.Log("CoralManager notified all registered corals of a new day.");
     }
 }
