@@ -22,6 +22,7 @@ public class DebugController : MonoBehaviour
     public static DebugCommand quit;
     public static DebugCommand<string> error;
     public static DebugCommand<float> setOxygen;
+    public static DebugCommand toggleView;
 
     public List<object> commandList;
 
@@ -69,6 +70,12 @@ public class DebugController : MonoBehaviour
                 Debug.Log("setting oxygen");
             });
 
+        toggleView = new DebugCommand("toggle_view", "Switches view between player view and base view", "/toggle_view", () =>
+            {
+                manager.ToggleBaseView();
+                Debug.Log("Switching view");
+             });
+
         commandList = new List<object>
         {
             //List of command names
@@ -76,7 +83,8 @@ public class DebugController : MonoBehaviour
             error,
             help,
             quit,
-            setOxygen
+            setOxygen,
+            toggleView
         };
     }
 

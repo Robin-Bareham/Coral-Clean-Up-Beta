@@ -1,10 +1,11 @@
-using System;
-using System.IO;
-using UnityEngine;
-using UnityEditor;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using Unity.VisualScripting;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.LowLevel;
 
 public class GameManager : MonoBehaviour
 {
@@ -40,6 +41,12 @@ public class GameManager : MonoBehaviour
 
     [Header("Fish Variables")]
     public GameObject fishParent;
+
+    [Header("Camera Management")]
+    [SerializeField] private GameObject playerCamera;
+    [SerializeField] private BaseViewCamera baseViewCamera;
+
+    private bool inBaseView = false;
 
 
     private string TEMP_log_img_path;
@@ -275,5 +282,54 @@ public class GameManager : MonoBehaviour
     {
         oxygen.setOxygen(value);
         Debug.Log("Setting oxygen");
+    }
+
+    public void EnterBaseView()
+    {
+        if (inBaseView || !baseViewCamera.CanEnter())
+        {
+            return;
+        }            
+
+        inBaseView = true;
+
+        //TODO - Disable player controls
+
+        // Switch cameras
+        playerCamera.SetActive(false);
+        baseViewCamera.gameObject.SetActive(true);
+    }
+
+    public void ExitBaseView()
+    {
+        if (!inBaseView)
+        {
+            return;
+        }            
+
+        inBaseView = false;
+
+        // Switch cameras
+        baseViewCamera.gameObject.SetActive(false);
+        playerCamera.SetActive(true);
+
+        //TODO - Restore player controls
+    }
+
+    public void ToggleBaseView()
+    {
+        if (inBaseView)
+        {
+            ExitBaseView();
+        }
+        else
+        {
+            EnterBaseView();
+        }
+    }
+
+    public bool GetBaseViewState()
+    {
+        return inBaseView;
     }
 }
