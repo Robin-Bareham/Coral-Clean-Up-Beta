@@ -648,7 +648,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &136137796
 Transform:
   m_ObjectHideFlags: 0
@@ -682,7 +682,7 @@ MonoBehaviour:
   - position: {fileID: 1729978415}
     target: {fileID: 65858563}
   - position: {fileID: 1382051379}
-    target: {fileID: 0}
+    target: {fileID: 509565257}
   transitionSeconds: 1.5
   previous:
     m_Name: Previous
